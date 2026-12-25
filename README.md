@@ -54,6 +54,10 @@ Example:
 python main.py streamer-2024-01-01.log
 ```
 
+For logs with chat messages, the JSON sets the render window from the first message
+to five seconds after the last one. This gives Twitch Downloader time to display
+the final message without adding an extra line to the chat.
+
 ## Contributing
 
 Contributions and suggestions welcome! Either view the [contributing guide](CONTRIBUTING.md) for making a pull request, or feel free to add any suggestions or bugs in the [issue tracker](https://github.com/StringPotatoTheory/convert-chatterino-logs-into-json/issues).

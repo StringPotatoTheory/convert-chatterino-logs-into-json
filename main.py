@@ -70,9 +70,6 @@ if __name__ == "__main__":
     id = 1000000
     user_id = 770000
     json_array = []
-    start = '{"streamer": { "name": "' + STREAMER_USERNAME + '", "id": ' + str(STREAMER_ID) + ' }, "comments":'
-    end = ',"embeddedData": null }'
-
     USER_NOTICE_PARAM_SUB = {"msg-id": "resub"}
 
     MODERATORS: list
@@ -215,8 +212,18 @@ if __name__ == "__main__":
     except FileNotFoundError:
         pass
     
-    writer = io.open(file_name + extension, 'w', encoding='utf8')
+    chat = {
+        "streamer": {"name": STREAMER_USERNAME, "id": STREAMER_ID},
+        "comments": json_array,
+        "embeddedData": None,
+    }
+    if json_array:
+        # TwitchDownloader stops before the end timestamp. Leave the last message
+        # on screen without adding a synthetic comment to the chat history.
+        chat["video"] = {
+            "start": json_array[0]["content_offset_seconds"],
+            "end": json_array[-1]["content_offset_seconds"] + 5,
+        }
 
-    writer.write(start)
-    json.dump(json_array, writer, indent=2)
-    writer.write(end)
+    with io.open(file_name + extension, 'w', encoding='utf8') as writer:
+        json.dump(chat, writer, indent=2)
